@@ -4,9 +4,9 @@ set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 export MINERU_RUNTIME_ROOT="${MINERU_RUNTIME_ROOT:-$project_root/.mineru}"
-export MINERU_HTTP_CLIENT_URL="${MINERU_HTTP_CLIENT_URL:-http://127.0.0.1:1234/v1}"
-export MINERU_GRADIO_DEFAULT_BACKEND="${MINERU_GRADIO_DEFAULT_BACKEND:-vlm-http-client}"
-export MINERU_GRADIO_HTTP_CLIENT_ONLY="${MINERU_GRADIO_HTTP_CLIENT_ONLY:-true}"
+export MINERU_VLM_ENGINE="${MINERU_VLM_ENGINE:-transformers}"
+export MINERU_GRADIO_DEFAULT_BACKEND="${MINERU_GRADIO_DEFAULT_BACKEND:-vlm-engine}"
+export MINERU_GRADIO_HTTP_CLIENT_ONLY="${MINERU_GRADIO_HTTP_CLIENT_ONLY:-false}"
 
 python_executable="$project_root/.venv/bin/python"
 if [[ ! -x "$python_executable" ]]; then
@@ -23,5 +23,4 @@ fi
 exec "$python_executable" -m mineru.cli.gradio_app \
     --server-name "${MINERU_WEBGUI_HOST:-127.0.0.1}" \
     --server-port "${MINERU_WEBGUI_PORT:-7860}" \
-    --enable-http-client true \
     "$@"

@@ -18,6 +18,15 @@ def get_vlm_engine(inference_engine: str, is_async: bool = False) -> str:
     Returns:
         最终选择的引擎名称
     """
+    configured_engine = os.getenv("MINERU_VLM_ENGINE", "").strip().lower()
+    if inference_engine == 'auto' and configured_engine:
+        if configured_engine in {'transformers', 'vllm', 'vllm-async', 'lmdeploy', 'mlx'}:
+            inference_engine = configured_engine
+        else:
+            logger.warning(
+                f"Unsupported MINERU_VLM_ENGINE={configured_engine}, falling back to auto selection"
+            )
+
     if inference_engine == 'auto':
         # 根据操作系统自动选择引擎
         if is_windows_environment():
