@@ -57,3 +57,6 @@ _build/
 
 
 output/
+
+# Project-local runtime files, model caches, and temporary downloads
+.mineru/

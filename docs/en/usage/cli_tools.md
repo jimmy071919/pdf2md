@@ -108,7 +108,11 @@ Here are the environment variables and their descriptions:
   
 - `MINERU_TOOLS_CONFIG_JSON`: 
     * Used to specify configuration file path
-    * defaults to `mineru.json` in user directory, can specify other configuration file paths through environment variables.
+    * defaults to `.mineru/mineru.json` in the current project directory, and can specify other configuration file paths through environment variables.
+
+- `MINERU_RUNTIME_ROOT`:
+    * Root directory for MinerU temporary files, model caches, and generated configuration.
+    * Defaults to `.mineru/` in the current project directory so MinerU does not write to user or system temporary directories.
   
 - `MINERU_FORMULA_ENABLE`:
     * Used to enable formula parsing

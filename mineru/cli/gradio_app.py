@@ -330,6 +330,9 @@ def render_client_i18n_text(i18n, key, locale=None):
 
 def build_backend_choices(http_client_enable, i18n):
     """构建后端选项列表，展示文案与提交给后端的 backend 值保持完全一致。"""
+    if os.getenv("MINERU_GRADIO_HTTP_CLIENT_ONLY", "false").lower() == "true":
+        return list(HTTP_CLIENT_BACKEND_CHOICE_DEFINITIONS) if http_client_enable else []
+
     choices = list(BACKEND_CHOICE_DEFINITIONS)
     if http_client_enable:
         choices.extend(HTTP_CLIENT_BACKEND_CHOICE_DEFINITIONS)
@@ -1831,9 +1834,12 @@ def main(ctx,
                     file_types=suffixes,
                     elem_classes=["mineru-upload-file"],
                 )
-                preferred_option = DEFAULT_BACKEND
+                available_backends = build_backend_choices(http_client_enable, i18n)
+                preferred_option = os.getenv("MINERU_GRADIO_DEFAULT_BACKEND", DEFAULT_BACKEND)
+                if preferred_option not in available_backends:
+                    preferred_option = available_backends[0] if available_backends else DEFAULT_BACKEND
                 backend = gr.Dropdown(
-                    build_backend_choices(http_client_enable, i18n),
+                    available_backends,
                     label=i18n("backend"),
                     value=preferred_option,
                     info=get_backend_info(preferred_option),
@@ -1845,8 +1851,8 @@ def main(ctx,
                 ):
                     url = gr.Textbox(
                         label=i18n("server_url"),
-                        value='http://localhost:30000',
-                        placeholder='http://localhost:30000',
+                        value=os.getenv("MINERU_HTTP_CLIENT_URL", "http://localhost:30000"),
+                        placeholder="http://localhost:30000",
                         info=i18n("server_url_info"),
                     )
                 # 下面这些选项在上传 office 文件时会被自动隐藏

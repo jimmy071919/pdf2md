@@ -100,7 +100,11 @@ MinerU命令行工具的某些参数存在相同功能的环境变量配置，�
 
 - `MINERU_TOOLS_CONFIG_JSON`：
     * 用于指定配置文件路径
-    * 默认为用户目录下的`mineru.json`，可通过环境变量指定其他配置文件路径。
+    * 默认为当前专案目录下 `.mineru/mineru.json`，可通过环境变量指定其他配置文件路径。
+
+- `MINERU_RUNTIME_ROOT`：
+    * MinerU 的临时文件、模型快取及自动生成配置的根目录。
+    * 默认为当前专案目录下的 `.mineru/`，以避免在使用者目录或系统临时目录产生文件。
   
 - `MINERU_FORMULA_ENABLE`：
     * 用于启用公式解析

@@ -10,6 +10,7 @@ import requests
 
 from mineru.utils.config_reader import get_configured_model_source, get_local_models_dir
 from mineru.utils.enum_class import ModelPath
+from mineru.utils.runtime_paths import get_runtime_path
 
 MODEL_SOURCE_ENV_VAR = 'MINERU_MODEL_SOURCE'
 CONFIG_TEMPLATE_URL = 'https://gcore.jsdelivr.net/gh/opendatalab/MinerU@master/mineru.template.json'
@@ -261,13 +262,21 @@ def _snapshot_download_cached(model_source: str, repo_mode: str, repo: str, rela
         raise ValueError(f"未知的仓库类型: {model_source}")
 
     if repo_mode == 'pipeline':
-        cache_dir = snapshot_download(repo, allow_patterns=[relative_path, relative_path + "/*"])
+        cache_dir = snapshot_download(
+            repo,
+            allow_patterns=[relative_path, relative_path + "/*"],
+            cache_dir=str(get_runtime_path("models", model_source)),
+        )
     elif repo_mode == 'vlm':
         # VLM 整仓下载和局部路径下载都参与缓存，但保持原有 allow_patterns 行为。
         if relative_path == "/":
-            cache_dir = snapshot_download(repo)
+            cache_dir = snapshot_download(repo, cache_dir=str(get_runtime_path("models", model_source)))
         else:
-            cache_dir = snapshot_download(repo, allow_patterns=[relative_path, relative_path + "/*"])
+            cache_dir = snapshot_download(
+                repo,
+                allow_patterns=[relative_path, relative_path + "/*"],
+                cache_dir=str(get_runtime_path("models", model_source)),
+            )
     else:
         raise ValueError(f"Unsupported repo_mode: {repo_mode}, must be 'pipeline' or 'vlm'")
 

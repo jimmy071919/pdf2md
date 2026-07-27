@@ -1,7 +1,5 @@
 # Copyright (c) Opendatalab. All rights reserved.
 import asyncio
-import os
-import tempfile
 from pathlib import Path
 
 import httpx
@@ -81,15 +79,7 @@ def format_status_message(status_snapshot: _api_client.TaskStatusSnapshot) -> st
 
 
 def prepare_local_api_temp_dir() -> None:
-    current_temp_dir = Path(tempfile.gettempdir())
-    if os.name == "nt" or not Path("/tmp").exists():
-        return
-    if not str(current_temp_dir).startswith("/mnt/"):
-        return
-
-    # vLLM/ZeroMQ IPC sockets fail on drvfs-backed temp directories under WSL.
-    os.environ["TMPDIR"] = "/tmp"
-    tempfile.tempdir = None
+    """Retained for the demo API; runtime paths are configured by MinerU."""
 
 
 async def run_demo(

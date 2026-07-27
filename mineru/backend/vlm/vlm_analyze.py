@@ -74,7 +74,15 @@ class ModelSingleton:
                 max_retries = kwargs.get("max_retries", 3)  # for http-client backend only
                 retry_backoff_factor = kwargs.get("retry_backoff_factor", 0.5)  # for http-client backend only
                 # 从kwargs中移除这些参数，避免传递给不相关的初始化函数
-                for param in ["batch_size", "max_concurrency", "http_timeout", "server_headers", "max_retries", "retry_backoff_factor"]:
+                for param in [
+                    "batch_size",
+                    "max_concurrency",
+                    "http_timeout",
+                    "server_headers",
+                    "max_retries",
+                    "retry_backoff_factor",
+                    "http_client_enable",
+                ]:
                     if param in kwargs:
                         del kwargs[param]
                 if backend not in ["http-client"] and not model_path:
